@@ -25,9 +25,11 @@ import PostTags from '@components/PostTags.astro';
         <PostDate date={post.data.date} />
     </p>
     <h1 class="my-5 text-primary text-4xl">{post.data.title}</h1>
-    <p class="pb-0.5 flex text-sm text-foreground/40 gap-2">
-        {post.data.tags && <PostTags tags={post.data.tags} />}
-    </p>
+    {post.data.tags && (
+      <div class="flex gap-2 text-sm text-foreground/40">
+        <PostTags tags={post.data.tags} />
+      </div>
+    )}
     {post.collection === 'projects' && (
         <div>
             <p class="text-foreground">{post.data.description}</p>

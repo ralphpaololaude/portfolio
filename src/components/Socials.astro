@@ -19,8 +19,8 @@ const { iconButtons = false } = Astro.props;
             href={href}
             target="_blank"
             class:list={iconButtons
-              ? "inline-flex h-10 w-10 items-center justify-center rounded-full border border-primary/40 bg-surface/50 text-primary-muted transition-colors duration-200 hover:border-secondary-foreground hover:bg-secondary/40 hover:text-secondary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-foreground"
-              : "inline-block px-4 text-primary-muted transition-colors duration-200 after:relative after:-bottom-1 hover:text-secondary-foreground"}
+              ? "inline-flex h-10 w-10 items-center justify-center rounded-full border border-primary/40 bg-surface/50 text-primary-muted transform-gpu transition-all duration-100 ease-out hover:border-secondary-foreground hover:bg-secondary/40 hover:text-secondary-foreground hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-foreground"
+              : "inline-block px-4 text-primary-muted transform-gpu transition-all duration-100 ease-out after:relative after:-bottom-1 hover:text-secondary-foreground hover:scale-105 active:scale-95"}
             aria-label={`Link to ${icon} profile`}
           >
             <Icon name={icon} size="24"/>

@@ -20,13 +20,18 @@ interface Props {
     <h1 class="font-(family-name:--font-hero) text-primary font-rugged px-4 py-2 md:text-6xl text-5xl font-medium text-center">
         {author}
     </h1>
-    
+
+    <p class="mt-0 mb-2 md:mb-5 font-(family-name:--font-content) text-foreground/80 max-w-prose mx-auto px-4">
+        {description}
+    </p>
+
     <div class="mt-0 mb-2 md:mb-5">
         <TypingAnimation client:load
         words={skills}
         className="font-(family-name:--font-rugged) text-foreground text-lg lg:text-lg px-8"
         loop={true}
         typeSpeed={75}
+        pauseDelay={2000}
         cursorStyle="underscore"
         />
     </div>
@@ -44,17 +49,15 @@ interface Props {
     </div>
     <div class="mb-8 flex flex-wrap items-center justify-center gap-4 sm:mb-12">
         <Socials iconButtons />
-        <ShimmerButton
-        background="var(--color-primary-muted)"
-        className="font-medium px-4 py-2"
-       >
-       <a
-            href={`${import.meta.env.BASE_URL}docs/${cv}`}
-            download
+        <a href={`${import.meta.env.BASE_URL}docs/${cv}`} download>
+            <ShimmerButton
+            background="var(--color-primary-muted)"
+            className="font-medium px-4 py-2"
+            type="button"
             >
-            Download CV
+                Download CV
+            </ShimmerButton>
         </a>
-        </ShimmerButton>
     </div>
 </div>
 

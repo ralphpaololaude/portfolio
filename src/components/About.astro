@@ -6,9 +6,10 @@ import heroEmoji from '@images/emoji.gif?url';
 
 interface Props {
   about: AboutProps;
+  tools: string[];
 }
 
-const { about } = Astro.props;
+const { about, tools } = Astro.props;
 ---
 
 <Section text="Heya!" href="me">
@@ -21,6 +22,14 @@ const { about } = Astro.props;
       <p class="md:text-base text-lg text-foreground py-2">{about.summary}</p>
     )
   }
+  <div class="mb-6 flex flex-wrap justify-center gap-x-2 gap-y-2.5 md:text-sm text-xs">
+    <p class="text-xs uppercase tracking-wider text-foreground/60 mr-2 whitespace-nowrap">Tools:</p>
+    {tools.map((tool) => (
+      <span class="text-sm px-3 py-1 bg-secondary text-secondary-foreground rounded-full border border-secondary-foreground/30 font-mono">
+        {tool}
+      </span>
+    ))}
+  </div>
   <div class="md:mt-8 mt-8 flex flex-col items-center">
     <p class=""><img src={heroEmoji} alt="emoji" /></p>
     <Socials />

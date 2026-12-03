@@ -10,10 +10,11 @@ const {
 
 const {
   experience,
-  about
+  about,
+  hero
 } = SITE_CONTENT;
 ---
 <Layout pageTitle={`About | ${author}`}>
-  <About about={about}/>
+  <About about={about} tools={hero.tools} />
   <Experience experience={experience}/>
 </Layout>

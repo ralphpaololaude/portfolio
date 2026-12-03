@@ -1,5 +1,5 @@
 ---
-const { author, description, skills, tools, cv } = Astro.props;
+const { author, description, skills, cv } = Astro.props;
 import heroEmoji from '@images/emoji.gif?url';
 import { TypingAnimation } from "@ui/typing-animation"
 import { ShimmerButton } from "@ui/shimmer-button"
@@ -10,22 +10,17 @@ interface Props {
     specialty: string | string[];
     description: string;
     skills: string[];
-    tools: string[];
     cv: string;
     }
 
 ---
 
-<div class="hero flex flex-1 flex-col items-center justify-center gap-1 text-center px-6 pt-4 pb-16 sm:gap-4 sm:pt-12 sm:pb-8">
+<div class="hero flex flex-1 flex-col items-center justify-center gap-4 text-center px-6 pt-4 pb-16 sm:gap-8 sm:pt-12 sm:pb-8">
     <h1 class="font-(family-name:--font-hero) text-primary font-rugged px-4 py-2 md:text-6xl text-5xl font-medium text-center">
         {author}
     </h1>
 
-    <p class="mt-0 mb-2 md:mb-5 font-(family-name:--font-content) text-foreground/80 max-w-prose mx-auto px-4">
-        {description}
-    </p>
-
-    <div class="mt-0 mb-2 md:mb-5">
+    <div class="mt-2 mb-4">
         <TypingAnimation client:load
         words={skills}
         className="font-(family-name:--font-rugged) text-foreground text-lg lg:text-lg px-8"
@@ -36,17 +31,12 @@ interface Props {
         />
     </div>
 
-    <p class="mb-2 md:my-5"><img src={heroEmoji} alt="emoji" /></p>
+    <p class="mb-4"><img src={heroEmoji} alt="emoji" /></p>
 
-    <div class="mb-2 flex flex-wrap justify-center gap-x-2 gap-y-2.5 md:mb-10 md:text-sm text-xs">
-        {
-            tools.map((tool) => (
-                <span class="text-sm px-3 py-1 bg-secondary text-secondary-foreground rounded-full border border-secondary-foreground/30 font-mono">
-                    {tool}
-                </span>
-            ))
-        }
-    </div>
+    <p class="mt-0 mb-6 md:mb-10 font-(family-name:--font-content) text-foreground/80 max-w-prose mx-auto px-4 text-base md:text-lg">
+        {description}
+    </p>
+
     <div class="mb-8 flex flex-wrap items-center justify-center gap-4 sm:mb-12">
         <Socials iconButtons />
         <a href={`${import.meta.env.BASE_URL}docs/${cv}`} download>

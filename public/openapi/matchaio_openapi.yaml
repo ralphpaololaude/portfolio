@@ -1,6 +1,6 @@
 openapi: 3.0.2
 info:
-  version: '2026-07-14'
+  version: '2026-12-13'
   title: MatchaIO API Documentation
   description: >-
     The MatchaIO Rewards API allows merchants to securely create, retrieve, reverse, and list 
@@ -31,7 +31,7 @@ info:
 
     ## Quickstart
 
-    To do a quick check for a successful call, send a `GET /v1/rewards` request. You should get a `200 OK` response with the following structure:
+    To do a quick check for a successful call, send a `GET /rewards` request. You should get a `200 OK` response with the following structure:
 
     ```json
 
@@ -45,18 +45,37 @@ info:
 
     # Changelog
 
+    ## 2026-12-13
+
+    <ul>
+      <li><strong>CRITICAL:</strong> Added missing FailureWrapper schema definition for error responses</li>
+      <li><strong>HIGH:</strong> Added merchant_id as required property in RewardInput schema</li>
+      <li><strong>HIGH:</strong> Fixed changelog to correctly document only implemented endpoints (POST, GET, GET by ID, POST reverse)</li>
+      <li><strong>MEDIUM:</strong> Changed CreateReward example status from REVERSED to ACTIVE</li>
+      <li><strong>MEDIUM:</strong> Changed reverse reward endpoint from HTTP 201 to HTTP 200 (more appropriate for updating existing resource)</li>
+      <li><strong>MEDIUM:</strong> Fixed "Sanbox" typo → "Sandbox" in server description</li>
+      <li><strong>LOW:</strong> Renamed 403 response example from FieldValidationFailure to Forbidden</li>
+      <li><strong>LOW:</strong> Fixed PagedList schema property structure (removed invalid name/in from response schema)</li>
+      <li><strong>LOW:</strong> Fixed QuickStart documentation path from /v1/rewards to /rewards</li>
+      <li><strong>LOW:</strong> Renamed 404 response example from FieldValidationFailure to NotFound</li>
+      <li><strong>LOW:</strong> Fixed Status enum title from status to Status</li>
+      <li><strong>LOW:</strong> Added readOnly: true to reversed_at field</li>
+    </ul>
+
     ## 2026-07-14
 
-    Initial release. The following endpoints are available:
+    <p>Initial release. The following endpoints are available:</p>
 
-    - `POST /rewards` - Create a reward
-    - `GET /rewards` - Retrieve reward details
-    - `PUT /rewards/{reward_id}` - Update a reward
-    - `DELETE /rewards/{reward_id}` - Reverse a reward
+    <ul>
+      <li><code>POST /rewards</code> - Create a reward</li>
+      <li><code>GET /rewards</code> - List rewards</li>
+      <li><code>GET /rewards/{reward_id}</code> - Retrieve a reward by ID</li>
+      <li><code>POST /rewards/{reward_id}/reverse</code> - Reverse a reward</li>
+    </ul>
     
 servers:
   - url: https://sandbox.api.matchaio.com/
-    description: Sanbox URL
+    description: Sandbox URL
   - url: https://api.matchaio.com/
     description: Production URL
 x-tagGroups:
@@ -106,27 +125,52 @@ components:
           type: string
           maxLength: 255
           description: Customer's full name
+    FailureWrapper:
+      type: object
+      title: FailureWrapper
+      description: Wrapper for error responses
+      required:
+        - status
+        - failures
+      properties:
+        status:
+          type: integer
+          format: int32
+          description: HTTP status code
+        failures:
+          type: array
+          description: List of validation failures
+          items:
+            type: object
+            required:
+              - code
+              - description
+            properties:
+              code:
+                type: string
+                description: Error code
+              description:
+                type: string
+                description: Human-readable error description
+              field:
+                type: string
+                nullable: true
+                description: Field that caused the error, if applicable
     PagedList:
       type: object
       title: PagedList
       description: A paged list of items
       properties:
         limit:
-          name: limit
-          in: query
+          type: integer
+          format: int32
           description: Number of items displayed per page. Default is 25.
-          schema:
-            type: integer
-            format: int32
-            minimum: 1
-            maximum: 200
-            default: 25
+          minimum: 1
+          maximum: 200
+          default: 25
         next_cursor:
-          name: next_cursor
-          in: query
+          type: string
           description: Opaque pagination cursor obtained from a previous request.
-          schema:
-            type: string
     PagedListOfRewards:
       type: object
       title: PagedListOfRewards
@@ -176,10 +220,15 @@ components:
           type: string
           description: Reward reversal timestamp in RFC 3339 format.
           format: date-time
+          readOnly: true
     RewardInput:
       title: RewardInput
       description: This captures all of the components necessary for creating a reward.
       properties:
+        merchant_id:
+          type: string
+          description: Unique ID assigned to the merchant
+          required: true
         order_id:
           type: string
           description: Unique ID of the order where the reward will be added to.
@@ -199,7 +248,7 @@ components:
             - $ref: '#/components/schemas/Customer'
     Status:
       type: string
-      title: status
+      title: Status
       description: ''
       enum:
         - ACTIVE
@@ -278,7 +327,7 @@ components:
           schema:
             $ref: '#/components/schemas/FailureWrapper'
           examples:
-            FieldValidationFailure:
+            Forbidden:
               value:
                 status: 403
                 failures:
@@ -298,7 +347,7 @@ components:
           schema:
             $ref: '#/components/schemas/FailureWrapper'
           examples:
-            FieldValidationFailure:
+            NotFound:
               value:
                 status: 404
                 failures:
@@ -538,7 +587,7 @@ paths:
                       email: john.doe@shopper.com
                       phone: '+61512345678'
                       name: John Doe
-                    status: REVERSED
+                    status: ACTIVE
                     created_at: '2026-04-04T12:00:00Z'
                     reversed_at: null
         '400':
@@ -686,13 +735,11 @@ paths:
           schema:
             type: string
       responses:
-        '201':
-          description: Created
+        '200':
+          description: OK
           headers:
             Content-Type:
               $ref: '#/components/headers/Content-Type'
-            Location:
-              $ref: '#/components/headers/Location'
             Version:
               $ref: '#/components/headers/Version'
           content:

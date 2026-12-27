@@ -6,6 +6,9 @@ tags: ["n8n", "ai-automation", "api-integration"]
 ---
 
 import Workflow from '@components/Workflow.astro'
+import DitheredImage from '@components/DitheredImage.astro'
+import freelancecomemail from '../../../assets/images/freelancecomemail.png'
+import slackapphome from '../../../assets/images/slackapphome.png'
 
 
 ## Problem
@@ -47,7 +50,7 @@ This workflow queries all active Freelancer.com projects updated from the last e
 
 <div class="grid" markdown>
 
-![Image title](../../../assets/images/freelancecomemail.png)
+<DitheredImage src={freelancecomemail} alt="Gmail inbox showing an automated freelance project alert email" />
 
 * A scheduled n8n automation workflow retrieves new freelance opportunities from the data table, generates responsive HTML/CSS email content, and delivers formatted project alerts through Gmail.
 * JavaScript expressions are used to dynamically populate project titles, budgets, skill sets, summaries, dates, and direct project links.
@@ -59,7 +62,7 @@ This workflow queries all active Freelancer.com projects updated from the last e
 
 <div class="grid" markdown>
 
-![Image title](../../../assets/images/slackapphome.png)
+<DitheredImage src={slackapphome} alt="Slack app home dashboard showing latest open freelance projects" />
 
 * Built an n8n automation workflow that delivers the latest projects to a custom Slack app home dashboard.
 * Retrieves undelivered projects from an n8n data table, limits the results, and processes project information for display.

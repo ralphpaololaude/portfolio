@@ -1,0 +1,12 @@
+---
+interface Props {
+  src: { src: string; width: number; height: number };
+  alt: string;
+}
+
+const { src, alt } = Astro.props;
+---
+
+<figure class="dither-rule my-8 overflow-hidden rounded-2xl bg-surface p-2 ring-1 ring-primary-muted/30">
+  <img src={src.src} alt={alt} width={src.width} height={src.height} loading="lazy" class="h-auto w-full rounded-lg" />
+</figure>

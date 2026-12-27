@@ -12,8 +12,8 @@ const {
 
 <DitherField client:load
   className="min-h-screen" 
-  color="var(--color-secondary)"
-  intensity={1}
+  color={["var(--color-background)", "var(--color-line)", "var(--color-primary)"]}
+  intensity={0.5}
   pattern="clouds"
   >
 <Layout pageTitle={`Portfolio | ${hero.name}`}>

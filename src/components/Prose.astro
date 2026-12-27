@@ -15,6 +15,9 @@ import PostTags from '@components/PostTags.astro';
     prose-code:text-wrap
     prose-blockquote:text-primary
     prose-pre:prose-code:text-primary
+    prose-pre:bg-surface
+    prose-pre:text-foreground
+    prose-pre:p-6
     prose-span:text-primary
     prose-li:text-foreground
     prose-td: text-foreground
@@ -24,7 +27,7 @@ import PostTags from '@components/PostTags.astro';
     <p class="pb-0.5 flex text-sm gap-2">
         <PostDate date={post.data.date} />
     </p>
-    <h1 class="my-5 text-primary text-4xl">{post.data.title}</h1>
+    <h1 class="my-5 text-primary text-4xl md:text-5xl tracking-tight">{post.data.title}</h1>
     {post.data.tags && (
       <div class="flex gap-2 text-sm text-foreground/40">
         <PostTags tags={post.data.tags} />

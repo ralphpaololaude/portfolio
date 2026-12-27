@@ -20,10 +20,10 @@ function isActive(href: string) {
         {SITE_CONFIG.navLinks.map((link) => (
         <DockIcon className="md:!h-auto md:!w-auto md:!p-0 md:aspect-auto">
                     <a 
-                class="group relative flex h-full w-full items-center justify-center whitespace-nowrap font-(family-name:--font-rugged) text-lg text-primary hover:text-foreground font-medium transition-all duration-400 ease-in-out md:h-auto md:w-auto md:px-3 md:py-2"
+                class="group relative flex h-full w-full items-center justify-center whitespace-nowrap font-(family-name:--font-content) text-lg text-primary hover:text-foreground font-medium transition-all duration-400 ease-in-out md:h-auto md:w-auto md:px-3 md:py-2"
                     href={link.href} 
                     aria-label={link.text}
-                    class:list={isActive(link.href) ? ['text-secondary-foreground', 'font-bold'] : []}
+                    class:list={isActive(link.href) ? ['text-primary', 'font-bold'] : []}
                 >
                 <Icon name={link.text.toLowerCase()} size="30" class="md:hidden"/>
                 <span class="hidden md:inline">{link.text}</span>

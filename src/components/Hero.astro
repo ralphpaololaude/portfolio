@@ -16,14 +16,14 @@ interface Props {
 ---
 
 <div class="hero flex flex-1 flex-col items-center justify-center gap-4 text-center px-6 pt-4 pb-16 sm:gap-8 sm:pt-12 sm:pb-8">
-    <h1 class="font-(family-name:--font-hero) text-primary font-rugged px-4 py-2 md:text-6xl text-5xl font-medium text-center">
+    <h1 class="font-(family-name:--font-header) text-primary px-4 py-2 md:text-6xl text-5xl font-medium text-center">
         {author}
     </h1>
 
     <div class="mt-2 mb-4">
         <TypingAnimation client:load
         words={skills}
-        className="font-(family-name:--font-rugged) text-foreground text-lg lg:text-lg px-8"
+        className="font-(family-name:--font-code) text-foreground text-lg lg:text-lg px-8"
         loop={true}
         typeSpeed={75}
         pauseDelay={2000}

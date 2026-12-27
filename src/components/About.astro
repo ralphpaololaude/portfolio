@@ -2,7 +2,6 @@
 import Section from "./Section.astro";
 import Socials from "@components/Socials.astro";
 import type { AboutProps } from "@types";
-import heroEmoji from '@images/emoji.gif?url';
 
 interface Props {
   about: AboutProps;
@@ -31,7 +30,6 @@ const { about, tools } = Astro.props;
     ))}
   </div>
   <div class="md:mt-8 mt-8 flex flex-col items-center">
-    <p class=""><img src={heroEmoji} alt="emoji" /></p>
     <Socials />
   </div>
 </Section>

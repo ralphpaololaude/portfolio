@@ -1,14 +1,11 @@
 ---
-const { author, description, skills, cv } = Astro.props;
-import heroEmoji from '@images/emoji.gif?url';
+const { author, description, cv } = Astro.props;
 import { ShimmerButton } from "@ui/shimmer-button"
 import Socials from "@components/Socials.astro";
 
 interface Props {
     author: string;
-    specialty: string | string[];
     description: string;
-    skills: string[];
     cv: string;
     }
 
@@ -18,8 +15,6 @@ interface Props {
     <h1 class="font-(family-name:--font-header) text-primary px-4 py-2 md:text-6xl text-5xl font-medium text-center">
         {author}
     </h1>
-
-    <p class="mb-4"><img src={heroEmoji} alt="emoji" /></p>
 
     <p class="mt-0 mb-6 md:mb-10 font-(family-name:--font-content) text-foreground/80 max-w-prose mx-auto px-4 text-base md:text-lg">
         {description}

@@ -14,7 +14,7 @@ const {
   hero
 } = SITE_CONTENT;
 ---
-<Layout pageTitle={`About | ${author}`}>
+<Layout pageTitle={`About | ${author}`} metaDescription={about.summary[0]}>
   <About about={about} tools={hero.tools} />
   <Experience experience={experience}/>
 </Layout>

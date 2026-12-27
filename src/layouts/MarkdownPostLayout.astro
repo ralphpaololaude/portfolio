@@ -10,7 +10,7 @@ interface Props {
 const { post } = Astro.props;
 ---
 
-<BaseLayout pageTitle={`${post.collection === 'projects' ? 'Projects' : 'Blog'} | ${post.data.title}`}>
+<BaseLayout pageTitle={`${post.collection === 'projects' ? 'Projects' : 'Blog'} | ${post.data.title}`} metaDescription={post.data.description}>
     <Prose post={post}>
         <slot />
     </Prose>

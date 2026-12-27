@@ -37,6 +37,8 @@
     "esbuild": true
   },
   "devDependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/typography": "^0.5.20"
   }
 }

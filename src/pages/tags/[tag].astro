@@ -32,7 +32,7 @@ export async function getStaticPaths() {
 const { tag, posts } = Astro.props;
 ---
 
-<BaseLayout pageTitle={`Posts | #${tag}`}>
+<BaseLayout pageTitle={`Posts | #${tag}`} metaDescription={`Posts tagged ${tag}`}>
   <Section  text={`#${tag}`} href="projects">
     {posts.map((post, index) => (
       <BlogPreview post={post} timeOffset={index * 20} />

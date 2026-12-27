@@ -4,12 +4,14 @@ import { defineConfig, fontProviders } from 'astro/config';
 import react from '@astrojs/react';
 import icon from 'astro-icon';
 import mdx from '@astrojs/mdx';
+import sitemap from '@astrojs/sitemap';
 
 import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-    integrations: [react(), icon(), mdx()],
+  site: "https://portfolio.ralphlaude.com",
+  integrations: [react(), icon(), mdx(), sitemap()],
   fonts: [
     {
       provider: fontProviders.google(),

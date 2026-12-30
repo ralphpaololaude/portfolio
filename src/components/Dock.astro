@@ -15,7 +15,7 @@ function isActive(href: string) {
 <div class="fixed inset-x-0 bottom-0 z-50 px-0 md:py-3 pb-1 sm:px-5">
     <Dock
         client:load
-        className="w-full sm:w-max border-secondary backdrop-blur-md bg-background/80 border-[1px] shadow-lg shadow-primary/10 transition-all duration-300 gap-8"
+        className="w-full sm:w-max border-secondary/20 backdrop-blur-md bg-background/80 border-[1px] shadow-lg shadow-secondary/10 transition-all duration-300 gap-8 px-7"
     >
         {SITE_CONFIG.navLinks.map((link) => (
         <DockIcon className="md:!h-auto md:!w-auto md:!p-0 md:aspect-auto">
@@ -36,7 +36,7 @@ function isActive(href: string) {
                 </a>
             </DockIcon>
         ))}
-        <DockIcon className="back-to-top-dock-icon relative hidden opacity-0 pointer-events-none !w-0 !h-0 !p-0 -ml-2 transition-[opacity,width,height,padding,margin] duration-300 before:absolute before:-left-1 before:top-1/2 before:h-8 before:w-px before:-translate-y-1/2 before:rounded-full before:bg-primary/50 before:content-['']">
+        <DockIcon className="back-to-top-dock-icon relative hidden opacity-0 pointer-events-none !w-0 !h-0 !p-0 -ml-2 transition-[opacity,width,height,padding,margin] duration-300 before:absolute before:-left-7 before:top-1/2 before:h-8 before:w-px before:-translate-y-1/2 before:rounded-full before:bg-primary/50 before:content-['']">
             <button
                 id="back-to-top"
                 type="button"
@@ -66,6 +66,7 @@ function isActive(href: string) {
         dockIcon.classList.toggle('!h-0', !visible);
         dockIcon.classList.toggle('!p-0', !visible);
         dockIcon.classList.toggle('-ml-2', !visible);
+        dockIcon.classList.toggle('ml-6', visible);
     };
 
     const toggleVisibility = () => {

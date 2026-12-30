@@ -21,7 +21,7 @@ const { experience } = Astro.props;
       experience.map(({ company, position, startDate, endDate, summary }, index) => (
         <BlurFade inView client:load duration={0.4} delay={index * 0.1}>
         <div class="flex items-center">
-          <div class="text-primary left-0 hidden md:flex">
+          <div class={index === 0 ? "text-secondary left-0 hidden md:flex" : "text-primary left-0 hidden md:flex"}>
               <Icon name="experience" size="24"/>
           </div>
           <div class="m-5 text-sm text-foreground-muted">
@@ -29,13 +29,14 @@ const { experience } = Astro.props;
                 {startDate}
               </p>
               <p class="mx-auto">
-                {index === 0 && ` to ${endDate}`}
+                {index === 0 && <span class="text-secondary"> to {endDate}</span>}
               </p>
           </div>
           <DitherField
             client:load
-            className="relative my-8 ml-auto w-4/5 rounded-2xl bg-surface/50 backdrop-blur-md ring-1 ring-primary-muted/30"
-            color={["var(--color-secondary)", "var(--color-secondary)", "var(--color-primary)"]}
+            className="relative my-8 ml-auto w-4/5 rounded-2xl bg-surface/50 backdrop-blur-md ring-1 ring-primary/30"
+            color={["var(--color-background)", "var(--color-line)", "var(--color-primary)"]}
+            intensity={0.5}
             pattern="clouds"
             timeOffset={index * 20}
             interactive={false}

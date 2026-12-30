@@ -21,8 +21,8 @@ html {
     --color-primary: oklch(79% 0.09 121);
     --color-primary-muted: oklch(52% 0.08 145);
 
-    /* Secondary - Amber (ink on amber for readability) */
-    --color-secondary: oklch(78% 0.11 75);
+    /* Secondary - Lavender (ink on lavender for readability) */
+    --color-secondary: oklch(75% 0.10 290);
     --color-secondary-foreground: oklch(19% 0.006 265);
 
     /* Typography */

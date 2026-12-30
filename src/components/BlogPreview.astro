@@ -19,9 +19,9 @@ const imageWidth = 800; // Set appropriate default width
 const imageHeight = 400; // Set appropriate default height
 ---
 <DitherField client:load
-  className="my-8 rounded-2xl ring-1 ring-primary-muted/30 [&>div:first-child]:blur-sm"
-  color={["var(--color-secondary)", "var(--color-secondary)", "var(--color-primary)"]}
-  fps={60}
+  className="my-8 rounded-2xl ring-1 ring-primary/30 [&>div:first-child]:blur-sm"
+  color={["var(--color-background)", "var(--color-line)", "var(--color-primary)"]}
+  intensity={0.5}
   pattern="clouds"
   timeOffset={timeOffset}
   interactive={false}

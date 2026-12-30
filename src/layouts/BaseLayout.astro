@@ -6,6 +6,8 @@ import Dock from '@components/Dock.astro';
 import { SITE_CONFIG } from "src/config";
 
 const { pageTitle, metaDescription = SITE_CONFIG.description } = Astro.props
+const canonicalUrl = new URL(Astro.url, Astro.site).href
+const feedTitle = `${SITE_CONFIG.author} — Blog & Projects`
 ---
 
 
@@ -23,18 +25,22 @@ const { pageTitle, metaDescription = SITE_CONFIG.description } = Astro.props
 
     <title>{pageTitle}</title>
     <meta name="description" content={metaDescription} />
+    <link rel="canonical" href={canonicalUrl} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={metaDescription} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={Astro.url} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content="/favicon.png" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="alternate" type="application/rss+xml" title={feedTitle} href="/rss.xml" />
   </head>
 
   <body class="bg-background">
-    <div class="min-h-screen flex flex-col max-w-3xl mx-auto px-4 sm:px-6">
+    <div class="min-h-screen flex flex-col max-w-3xl mx-auto px-4 sm:px-6 pb-14">
     <main class="flex flex-1 flex-col gap-8" transition:animate={slide({ duration: '.3s' })}>
       <slot />
-    <Dock transition:persist  />
     </main>
+    <Dock transition:persist  />
     </div>
   </body>
 </html>
